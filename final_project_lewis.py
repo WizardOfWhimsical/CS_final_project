@@ -83,8 +83,3 @@ if __name__ == "__main__":
         url = print_menu_choices(resp)
         print("success on aquiring url")
         choice = input("continue?")
-# response = requests.get("http://api.open-notify.org/astros.json")
-# print(menu)
-# for person in list_people["people"]:
-#     print(f"{person['name']} in on {person['craft']} in space-station")
-# print(json.dumps(response.json(),indent=4))
