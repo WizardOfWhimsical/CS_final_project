@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 file_path = Path(__file__).parent / "nav_file.json"
@@ -7,10 +8,10 @@ def file_write(item):
         current_data = json.load(file)
 
         for item in current_data:
-          if item["id"] == fake_item["id"]:
+          if item["id"] == item["id"]:
             raise ValueError("Items exists already")
 
-        current_data.append(fake_item)
+        current_data.append(item)
         file.seek(0)
         file.truncate()
         json.dump(current_data, file, indent=4)
@@ -18,3 +19,4 @@ def file_write(item):
     except Exception as e:
       print(e)
       print("^^^^This went wrong with the save")
+      raise
