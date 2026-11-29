@@ -1,0 +1,19 @@
+from pathlib import Path
+
+file_path = Path(__file__).parent / "file.json"
+def write_to_list(item):
+    try:
+      with open(file_path, "r+") as file:
+        current_data = json.load(file)
+
+        for item in current_data:
+          if item["id"] == fake_item["id"]:
+            raise ValueError("Items exists already")
+
+        current_data.append(fake_item)
+        file.seek(0)
+        file.truncate()
+        json.dump(current_data, file, indent=4)
+    except Exception as e:
+      print(e)
+      print("^^^^This went wrong with the save")
