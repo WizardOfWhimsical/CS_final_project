@@ -1,6 +1,6 @@
 import json
-
 import requests
+from file_write import file_write
 
 url = "https://api.open5e.com/v2/"
 # ARMOR_URL = ""
@@ -61,53 +61,28 @@ def print_menu_choices(menu):
     show_object(sorted_keys_list)
     print()
     choice = input("Please pick an Option on the menu as you see it\n")
-    return choice
+    return menu[choice]
 
-
-def get_info(choice):
-    sorted_name = sorted(choice["results"], key=lambda item: item["name"])
-
-    # title("ARMOR")
-    #
-    show_list_objects(sorted_name, "name")
-    # for item in obj:
-    # print(item[key])
-    for item in sorted_name:
-        print(item["name"])
-
-    get_armor = input("Please pick an armor choice to investigate\n")
-
-    while get_armor != "q":
-        # armor_info ={}
-
-        for item in choice["results"]:
-            if item["name"] == get_armor:
-                # only shows keys right now
-                # show_object(item)
-                print_information(item)
-                get_armor = input()
-
-        # jprint(armor_info)
-        get_armor = input("what to do next?")
-    # print(choice['results'][i][get_armor])
 
 
 if __name__ == "__main__":
     choice = ""
     while choice != "q":
-        # get menu
-        get_menu = fetch(url)
-        # orginazies menu alphabetically and puts keys on screen for api choice
-        get_choice = print_menu_choices(get_menu)
-        # -------------------------------------
-        # next api request bease on menu choice
-        next_step = fetch(get_menu[get_choice])
-        # gets armor keys an places them onscreen/no value returned yet
-        get_info(next_step)
-        # jprint(menu)
-        print("END")
+        resp = fetch(url)
+        jprint(resp)
         choice = input()
 
+        if choice == "yes":
+            try:
+                file_write(resp)
+                print("write successful")
+            except Exception as e:
+                print(e)
+                print("failed at if statement")
+
+        url = print_menu_choices(resp)
+        print("success on aquiring url")
+        choice = input("continue?")
 # response = requests.get("http://api.open-notify.org/astros.json")
 # print(menu)
 # for person in list_people["people"]:

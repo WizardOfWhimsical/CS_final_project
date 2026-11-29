@@ -14,6 +14,7 @@ def file_write(item):
         file.seek(0)
         file.truncate()
         json.dump(current_data, file, indent=4)
+        file.close()
     except Exception as e:
       print(e)
       print("^^^^This went wrong with the save")
