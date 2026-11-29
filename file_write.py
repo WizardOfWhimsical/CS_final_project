@@ -1,7 +1,7 @@
 from pathlib import Path
 
-file_path = Path(__file__).parent / "file.json"
-def write_to_list(item):
+file_path = Path(__file__).parent / "nav_file.json"
+def file_write(item):
     try:
       with open(file_path, "r+") as file:
         current_data = json.load(file)
