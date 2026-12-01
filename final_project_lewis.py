@@ -63,14 +63,16 @@ def print_menu_choices(menu):
     choice = input("Please pick an Option on the menu as you see it\n")
     return menu[choice]
 
-
+history = []
 
 if __name__ == "__main__":
     choice = ""
     while choice != "q":
+
+        # get info -> see info -> do i want to write to file
         resp = fetch(url)
         jprint(resp)
-        choice = input()
+        choice = input("print?")
 
         if choice == "yes":
             try:
@@ -80,6 +82,17 @@ if __name__ == "__main__":
                 print(e)
                 print("failed at if statement")
 
-        url = print_menu_choices(resp)
-        print("success on aquiring url")
         choice = input("continue?")
+
+        if choice == 'q':
+            break
+        elif choice == 'back':
+            if len(history) == 0:
+                print("This is the first page")
+            else:
+                url = history.pop()
+        else:
+            # save url for history traversal
+            history.append(url)
+            url = print_menu_choices(resp)
+            print("success on aquiring url")
