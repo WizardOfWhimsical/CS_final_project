@@ -1,6 +1,7 @@
 import json
 import requests
 from file_write import file_write
+from fetch import fetch
 
 url = "https://api.open5e.com/v2/"
 # ARMOR_URL = ""
@@ -42,27 +43,6 @@ def show_list_objects(obj, key):
         print(item[key])
 
 
-def fetch(url):
-
-    try:
-        print("fetching info....")
-        response = requests.get(url)
-
-        if response.status_code != 200:
-            print(response.status_code)
-            print(response.text[:500])
-            raise ValueError("fetch failed")
-
-        dicts_list = response.json()
-        print("successfully recieved.")
-        print(dicts_list)
-
-        return dicts_list
-    except Exception as e:
-        print(e)
-        print("^^^this happened")
-
-
 def print_menu_choices(menu):
     sorted_keys_list = sorted(menu.keys())
     title("MENU CHOICES")
@@ -90,7 +70,8 @@ if __name__ == "__main__":
                 print(e)
                 print("failed at if statement")
 
-        choice = input("continue?")
+        # type in to next options
+        choice = input("continue onto the\nnext page: 'yes'\nprevious page: 'back'\nquit: 'q'")
 
         if choice == 'q':
             break
