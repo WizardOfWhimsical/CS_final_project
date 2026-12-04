@@ -1,3 +1,6 @@
+import requests
+import json
+
 def fetch(url):
 
     try:
@@ -5,13 +8,15 @@ def fetch(url):
         response = requests.get(url)
 
         if response.status_code != 200:
-            print(response.status_code)
-            print(response.text[:500])
+            # print(response.status_code)
+            # print(response.text[:500])
+            print("response failed")
             raise ValueError("fetch failed")
 
         dicts_list = response.json()
         print("successfully recieved.")
-        print(dicts_list)
+        # maybe format befor printing?
+        # print(dicts_list)
 
         return dicts_list
     except Exception as e:
