@@ -43,16 +43,24 @@ def show_list_objects(obj, key):
 
 
 def fetch(url):
-    print("fetching info....")
-    response = requests.get(url)
 
-    if response.status_code != 200:
-        print("something went wrong in fetch")
+    try:
+        print("fetching info....")
+        response = requests.get(url)
 
-    print("successfully recieved.")
-    dicts_list = response.json()
+        if response.status_code != 200:
+            print(response.status_code)
+            print(response.text[:500])
+            raise ValueError("fetch failed")
 
-    return dicts_list
+        dicts_list = response.json()
+        print("successfully recieved.")
+        print(dicts_list)
+
+        return dicts_list
+    except Exception as e:
+        print(e)
+        print("^^^this happened")
 
 
 def print_menu_choices(menu):
