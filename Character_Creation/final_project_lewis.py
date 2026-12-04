@@ -1,9 +1,10 @@
 import json
-import requests
-from file_write import file_write
-from fetch import fetch
+from util.file_write import file_write
+from util.fetch import fetch
 
-url = "https://api.open5e.com/v2/"
+# url = "https://api.open5e.com/v2/"
+url = "https://api-beta.open5e.com/v2/"
+# url = "https://api.open5e.com/v1/"
 # ARMOR_URL = ""
 
 
@@ -16,7 +17,7 @@ def clean_name(name):
     return name.replace("_", " ")
 
 
-def title(str):
+def title(str="Menu"):
     print("****************")
     print(f"{str}")
     print("****************")
@@ -45,7 +46,7 @@ def show_list_objects(obj, key):
 
 def print_menu_choices(menu):
     sorted_keys_list = sorted(menu.keys())
-    title("MENU CHOICES")
+    title()
     show_object(sorted_keys_list)
     print()
     choice = input("Please pick an Option on the menu as you see it\n")
@@ -60,7 +61,7 @@ if __name__ == "__main__":
         # get info -> see info -> do i want to write to file
         resp = fetch(url)
         jprint(resp)
-        choice = input("print?")
+        choice = input("do we want to write this?")
 
         if choice == "yes":
             try:
@@ -71,7 +72,7 @@ if __name__ == "__main__":
                 print("failed at if statement")
 
         # type in to next options
-        choice = input("continue onto the\nnext page: 'yes'\nprevious page: 'back'\nquit: 'q'")
+        choice = input("continue onto the\nnext page: 'yes'\nprevious page: 'back'\nquit: 'q'\n")
 
         if choice == 'q':
             break
@@ -83,5 +84,6 @@ if __name__ == "__main__":
         else:
             # save url for history traversal
             history.append(url)
+            # choose url to make next step in navigation
             url = print_menu_choices(resp)
             print("success on aquiring url")
