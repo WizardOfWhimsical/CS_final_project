@@ -1,19 +1,16 @@
 import json
 from pathlib import Path
 
-file_path = Path(__file__).parent / "nav_file.json"
+file_path = Path(__file__).parent.parent / "nav_file.json"
 def file_write(item):
     try:
       with open(file_path, "r+") as file:
         current_data = json.load(file)
-
-        for item in current_data:
-          if item["id"] == item["id"]:
-            raise ValueError("Items exists already")
-
         current_data.append(item)
+        # wipe file
         file.seek(0)
         file.truncate()
+        # formatting to write json
         json.dump(current_data, file, indent=4)
         file.close()
     except Exception as e:
