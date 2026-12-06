@@ -62,21 +62,29 @@ def set_stats():
 
 
 class Character:
-    def __init__(self, name):
-        self.name = name
-        self.race = None
-        self.job = None
-        self.stats = {
-            # "strength": {"strength": 0},
-            # "dexterity": {"dexterity": 0},
-            # "constitution": {"constitution": 0},
-            # "intelligence": {"intelligence": 0},
-            # "charisma": {"charisma": 0},
-            # "wisdom": {"wisdom": 0},
-        }
+    def __init__(self):
+        self.name = ""
+        self.class = ""
+        self.xp = 0
+        self.level = 1
+        self.proficiencies=[]
+        self.ability_points = []
         self.proficiencies = {}
         self.equipment = {}
 
+    def set_xp(self,xp):
+        self.xp = xp
+    def set_level(self,level_increment):
+        self.level += level_increment
+    def set_name(self, name):
+        self.name = name
+    def set_class(self,class):
+        self.class = class
+    def set_proficiency(self,proficiency):
+        self.proficiencies.append(proficiency)
+    def set_ability_point(self,ability):
+        self.ability_points.append(ability)
+        
     def step1_class(self):
         # level/xp/class
     def step2_origin(self):
