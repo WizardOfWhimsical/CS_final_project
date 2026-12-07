@@ -10,6 +10,7 @@ The emphasis is on major development actions and why they matter, rather than ev
 
 ## Table of contents
 
+0. [Using the character creation instructions](#0-using-the-character-creation-instructions)
 1. [Project ideas](#1-project-ideas)
 2. [Development progress](#2-development-progress)
 3. [What works](#3-what-works)
@@ -18,6 +19,24 @@ The emphasis is on major development actions and why they matter, rather than ev
 6. [Future features](#6-future-features)
 7. [API endpoints used](#7-api-endpoints-used)
 8. [Overall project status](#8-overall-project-status)
+
+## 0. Using the character creation instructions
+
+Run the character creation instructions from the `Character_Creation` directory:
+
+```bash
+python3 character_instructions.py
+```
+
+The `create_character()` function in `character_instructions.py` creates a `Character` object from `CharacterCreation.py`, retrieves the character creation instructions from the Open5e API, and displays the steps.
+
+At each step, enter `q` at the `quit?` prompt to save the current character data to `character_save.json` and exit. Otherwise, follow the prompts for the displayed step:
+
+- Step 1 asks which class you would like to be.
+- Step 2 asks for a background, species, and languages.
+- Step 3 attempts to assign ability scores.
+
+The ability-score step is currently incomplete and may raise an error.
 
 ## 1. Project ideas
 
@@ -600,3 +619,15 @@ The developer should drive the implementation and architectural decisions. The g
 This README distinguishes implemented functionality from proposed features.
 
 Some exact implementation details, particularly the beta backgrounds URL and the species request, were not preserved in the thread summaries. These details should be recovered from the actual project files before being documented as verified implementation details.
+
+## Addendum: API navigation prototype
+
+The `final_project_lewis.py` file contains an attempt to navigate the Open5e API to inspect information. Run it from the `Character_Creation` directory:
+
+```bash
+python3 final_project_lewis.py
+```
+
+The script requests the Open5e API V2 root endpoint and displays the response as formatted JSON. It then asks whether to save the response and whether to continue, go back, or quit. When continuing, it presents response keys as menu choices and uses the selected value for the next request. The back command uses a history list to return to a previous URL.
+
+This navigation attempt is incomplete. The menu presents keys from the API response without distinguishing navigable URLs from other response data, so not every selection can be used as the next request URL. It remains an API exploration prototype rather than a complete or reliable way to browse API information.

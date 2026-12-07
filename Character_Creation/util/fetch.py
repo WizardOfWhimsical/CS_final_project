@@ -18,3 +18,4 @@ def fetch(url):
     except Exception as e:
         print(e)
         print("^^^This happened")
+        raise

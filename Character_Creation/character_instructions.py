@@ -36,8 +36,10 @@ def create_character():
             background = get_background(choose_background())
             species = get_species(choose_species())
             languages = get_languages(choose_languages())
+
             created_character.step2_origin(species,background,languages)
             created_character.set_species(species)
+            
             file_write(created_character.__dict__)
 
         elif step['index']==3:
