@@ -21,7 +21,7 @@ def choose_background():
     user_input = input('Pick you background job\n')
     return user_input
 
-def get_background_proficiencies(job):
+def get_background(job):
     bg_pro = []
     try:
         bg_choice = fetch(background_url(job))
@@ -129,3 +129,7 @@ def get_languages(list_url):
 
     print(json.dumps(choosen_languages,indent=4))
     return choosen_languages
+
+def background_story(story):
+    user_input=input("Tell the history of your life?")
+    return user_input

@@ -3,6 +3,7 @@ from CharacterCreation import Character
 from util.fetch import fetch
 from util.file_write import file_write
 from steps.step_1 import get_class_information
+import steps.step_2 as *
 
 
 rulesets_url = 'https://api-beta.open5e.com/v2/rulesets/'
@@ -30,7 +31,10 @@ def create_character():
             class_choice = get_class_information(user_input)
             created_character.step1_character_class(user_input, class_choice)
         elif step['index']==2:
-            print("COMING SOON")
+            get_background(choose_background())
+            get_species(choose_species())
+            get_languages(choose_languages())
+        elif step['index']==3:
         # created_character.print_character()
 
     # file_write(created_character)
