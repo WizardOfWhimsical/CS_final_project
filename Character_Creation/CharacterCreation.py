@@ -29,7 +29,7 @@ def ability_mod(num):
 
 def set_stats():
 
-    stats_to_assign = dialog["stats_to_assign"]
+    # stats_to_assign = dialog["stats_to_assign"]
     stat_set_values = {}
     stat_list = stat_rolls()
     option_value = how_many_letters(6)
@@ -63,22 +63,21 @@ def set_stats():
 
 class Character:
     def __init__(self):
-        self.name = ""
+        self.species = ""
         self.character_class = ""
         self.xp = 0
         self.level = 1
         self.proficiencies=[]
         self.ability_points = []
-        self.proficiencies = {}
-        self.equipment = {}
+        self.equipment = []
 
     def set_xp(self,xp):
         self.xp = xp
     def add_level(self):
         self.level += 1
 
-    def set_name(self, name):
-        self.name = name
+    def set_species(self, species):
+        self.species = species
 
     def set_character_class(self,character_class):
         self.character_class = character_class
@@ -90,12 +89,16 @@ class Character:
         self.ability_points.append(ability)
 
     def step1_character_class(self, character_class, proficiencies):
-        self.proficiencies = proficiencies
+        class_pro = {'class_proficiencies':proficiencies}
+        self.proficiencies.append(class_pro)
         self.character_class = character_class
 
-    # def step2_origin(self):
-    #     # job/background story/species
-    # def step3_ability_score(self):
+    def step2_origin(self,species,background,languages):
+        background_proficiencies = {"background_proficiencies":{"species":species,"background_job":background,"languages":languages}}
+        self.proficiencies.append(background_proficiencies)
+    
+    def step3_ability_score(self):
+        self.ability.append(set_stats())
 
     # def step4_alignment(self):
 
