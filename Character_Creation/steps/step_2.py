@@ -45,7 +45,7 @@ def get_background(job):
 
 
 def species_url(species):
-    return f"https://api-beta.open5e.com/v2/species/?name__icontains={species}"
+    return f"https://api.open5e.com/v2/species/?name__icontains={species}"
 
 species_choices = "https://api-beta.open5e.com/v2/species/"
 

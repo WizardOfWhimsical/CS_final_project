@@ -21,29 +21,31 @@ def create_character():
         
         process = f"{step['name'].upper()}\n{step['desc']}"
         print(f"\n{process}")
-        user_input = input("continue or quit?")
-
+        user_input = input("quit?")
         if user_input == 'q':
+            file_write(created_character.__dict__)
             break
         elif step['index']==1:
             print("Refer to the list above")
             user_input = input("Which class would you like to be?\n")
             class_choice = get_class_information(user_input)
             created_character.step1_character_class(user_input, class_choice)
-            file_write(created_character)
+            file_write(created_character.__dict__)
+
         elif step['index']==2:
             background = get_background(choose_background())
             species = get_species(choose_species())
             languages = get_languages(choose_languages())
             created_character.step2_origin(species,background,languages)
             created_character.set_species(species)
-            file_write(created_character)
+            file_write(created_character.__dict__)
+
         elif step['index']==3:
             created_character.step3_ability_score()
-            file_write(created_character)
+            file_write(created_character.__dict__)
+
         else:
             created_character.print_character()
-
     print("exited")
 
 create_character()
