@@ -90,11 +90,13 @@ class Character:
         self.ability_points.append(ability)
 
     def step1_character_class(self, character_class, proficiencies):
-        self.proficiencies = proficiencies
+        class_pro = {'class_proficiencies':proficiencies}
+        self.proficiencies.append(class_pro)
         self.character_class = character_class
 
     # def step2_origin(self):
     #     # job/background story/species
+    
     # def step3_ability_score(self):
 
     # def step4_alignment(self):
