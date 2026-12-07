@@ -2,8 +2,8 @@ import json
 from util.file_write import file_write
 from util.fetch import fetch
 
-# url = "https://api.open5e.com/v2/"
-url = "https://api-beta.open5e.com/v2/"
+url = "https://api.open5e.com/v2/"
+# url = "https://api-beta.open5e.com/v2/"
 # url = "https://api.open5e.com/v1/"
 # ARMOR_URL = ""
 
