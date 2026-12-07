@@ -89,16 +89,43 @@ def get_species(spec):
     print(json.dumps(spec_pro,indent=4))
     return spec_pro
 
-language_url = 'https://api.open5e.com/v2/languages/'
+def language_url(language):
+    return f"https://api-beta.open5e.com/v2/languages/?name__iexact={language}"
+
+language_choices = 'https://api.open5e.com/v2/languages/'
+
 def choose_languages():
     try:
-        resp = fetch(language_url)
+        resp = fetch(language_choices)
     except Exception as e:
         print(e)
         print("^^getting languages failed")
     
-    for language in resp['results']
+    for language in resp['results']:
         print(language['name'])
 
     user_input = input("enter all languages that you, seperating them with a space\n")
     return user_input
+
+def get_languages(list_url):
+    choosen_languages = []
+    for url in list_url:
+        try:
+            resp = fetch(language_url(url))
+        except Exception as e:
+            print(e)
+            print("^^getting language failed")
+
+        to_set = resp['results'][0]
+
+        language = {
+            'name':to_set['name'],
+            'description':to_set['desc'],
+            'is_exotic':to_set['is_exotic'],
+            'is_secret':to_set['is_secret'],
+            'script_language':to_set['script_language']
+        }
+        choosen_languages.append(language)
+
+    print(json.dumps(choosen_languages,indent=4))
+    return choosen_languages
