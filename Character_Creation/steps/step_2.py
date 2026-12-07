@@ -22,13 +22,25 @@ def choose_background():
     return user_input
 
 def get_background(job):
-
+    bg_pro = []
     try:
         bg_choice = fetch(background_url(job))
-        print(json.dumps(bg_choice,indent=4))
+
     except Exception as e:
         print(e)
         print("^^Get Background")
+
+    for pro in bg_choice['results']:
+        assign_bg = {
+            'name':pro['name']
+            'description':pro['desc']
+            'type': pro['type']
+        }
+        bg_pro.append(assign_bg)
+    return bg_pro
+
+
+
 
 
 
