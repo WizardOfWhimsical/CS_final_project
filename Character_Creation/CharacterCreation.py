@@ -63,7 +63,7 @@ def set_stats():
 
 class Character:
     def __init__(self):
-        self.name = ""
+        self.species = ""
         self.character_class = ""
         self.xp = 0
         self.level = 1
@@ -76,8 +76,8 @@ class Character:
     def add_level(self):
         self.level += 1
 
-    def set_name(self, name):
-        self.name = name
+    def set_species(self, species):
+        self.species = species
 
     def set_character_class(self,character_class):
         self.character_class = character_class
