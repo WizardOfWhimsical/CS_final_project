@@ -31,7 +31,6 @@ def get_class_information(choosen_class):
 
             assigned_proficiencies.append(assigned_values)
 
-        print(json.dumps(assigned_values, indent=4))
         print("\nit succeeded\n")
         return assigned_proficiencies
     except Exception as e:
