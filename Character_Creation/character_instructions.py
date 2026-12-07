@@ -44,11 +44,6 @@ def create_character():
         else:
             created_character.print_character()
 
-    # file_write(created_character)
     print("exited")
-
-
-    # test print as i move forward
-    # print(cc_instructions['desc'])
 
 create_character()
