@@ -64,7 +64,7 @@ def set_stats():
 class Character:
     def __init__(self):
         self.name = ""
-        self.class = ""
+        self.character_class = ""
         self.xp = 0
         self.level = 1
         self.proficiencies=[]
@@ -74,24 +74,33 @@ class Character:
 
     def set_xp(self,xp):
         self.xp = xp
-    def set_level(self,level_increment):
-        self.level += level_increment
+    def add_level(self):
+        self.level += 1
+
     def set_name(self, name):
         self.name = name
-    def set_class(self,class):
-        self.class = class
+
+    def set_character_class(self,character_class):
+        self.character_class = character_class
+
     def set_proficiency(self,proficiency):
-        self.proficiencies.append(proficiency)
+        self.proficiencies = proficiency
+
     def set_ability_point(self,ability):
         self.ability_points.append(ability)
-        
-    def step1_class(self):
-        # level/xp/class
-    def step2_origin(self):
-        # job/background story/species
-    def step3_ability_score(self):
 
-    def step4_alignment(self):
+    def step1_character_class(self, character_class, proficiencies):
+        self.proficiencies = proficiencies
+        self.character_class = character_class
+
+    # def step2_origin(self):
+    #     # job/background story/species
+    # def step3_ability_score(self):
+
+    # def step4_alignment(self):
+
+    def print_character(self):
+        print(json.dumps(vars(self),indent=4))
 
 
 
