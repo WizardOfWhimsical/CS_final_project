@@ -20,6 +20,7 @@ def create_character():
         
         process = f"{step['name'].upper()}\n{step['desc']}"
         print(f"\n{process}")
+        user_input = input("continue or quit?")
 
         if user_input == 'q':
             break
@@ -31,7 +32,6 @@ def create_character():
         elif step['index']==2:
             print("COMING SOON")
         # created_character.print_character()
-        user_input = input("continue or quit?")
 
     # file_write(created_character)
     print("exited")

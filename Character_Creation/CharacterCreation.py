@@ -69,8 +69,7 @@ class Character:
         self.level = 1
         self.proficiencies=[]
         self.ability_points = []
-        self.proficiencies = {}
-        self.equipment = {}
+        self.equipment = []
 
     def set_xp(self,xp):
         self.xp = xp
