@@ -30,12 +30,19 @@ def create_character():
             user_input = input("Which class would you like to be?\n")
             class_choice = get_class_information(user_input)
             created_character.step1_character_class(user_input, class_choice)
+            file_write(created_character)
         elif step['index']==2:
-            get_background(choose_background())
-            get_species(choose_species())
-            get_languages(choose_languages())
+            background = get_background(choose_background())
+            species = get_species(choose_species())
+            languages = get_languages(choose_languages())
+            created_character.step2_origin(species,background,languages)
+            created_character.set_species(species)
+            file_write(created_character)
         elif step['index']==3:
-        # created_character.print_character()
+            created_character.step3_ability_score()
+            file_write(created_character)
+        else:
+            created_character.print_character()
 
     # file_write(created_character)
     print("exited")
