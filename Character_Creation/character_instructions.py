@@ -3,7 +3,7 @@ from CharacterCreation import Character
 from util.fetch import fetch
 from util.file_write import file_write
 from steps.step_1 import get_class_information
-import steps.step_2 as *
+from steps.step_2 import *
 
 
 rulesets_url = 'https://api-beta.open5e.com/v2/rulesets/'
